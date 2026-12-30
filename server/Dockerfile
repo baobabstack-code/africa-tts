@@ -10,7 +10,7 @@ WORKDIR /src
 COPY . .
 # Cache bust for package rebuild
 ARG CACHE_DATE=2026-11-08-v3
-RUN pip install --no-cache-dir --extra-index-url "$TORCH_INDEX" ".[torch]" && rm -rf /src
+RUN pip install --no-cache-dir --extra-index-url "$TORCH_INDEX" ".[torch]" "tokenizers==0.23.3" && rm -rf /src
 
 ENV AFRICA_TTS_DEVICE=cpu \
     AFRICA_TTS_WORKERS=2 \
